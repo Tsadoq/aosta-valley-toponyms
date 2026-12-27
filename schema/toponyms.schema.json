@@ -1,0 +1,1447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Tsadoq/aosta-valley-toponyms/main/schema/toponyms.schema.json",
+  "title": "Aosta Valley place names",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "places"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "version",
+        "license",
+        "places",
+        "claims",
+        "datasets",
+        "verdicts",
+        "notes",
+        "vocabularies",
+        "locations"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "license": {
+          "const": "ODbL-1.0"
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claims": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "datasets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "verdicts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "vocabularies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "types",
+            "origin_categories",
+            "languages",
+            "certainty"
+          ],
+          "properties": {
+            "types": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              }
+            },
+            "origin_categories": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "languages": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "certainty": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "locations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "coordinate_system",
+            "box",
+            "status",
+            "precision",
+            "box_basis",
+            "sources"
+          ],
+          "properties": {
+            "coordinate_system": {
+              "type": "string",
+              "minLength": 1
+            },
+            "box": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "precision": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "box_basis": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/place"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "type": {
+      "description": "Broad kind of place.",
+      "enum": [
+        "mountain",
+        "farmland_and_woods",
+        "settlement",
+        "locality_or_area",
+        "water",
+        "terrain",
+        "building",
+        "route",
+        "name_type"
+      ]
+    },
+    "subtype": {
+      "description": "Exact kind of place. Must belong to the broad type.",
+      "enum": [
+        "peak",
+        "pass",
+        "ridge",
+        "massif",
+        "mountain_range",
+        "alpine_pasture",
+        "pasture",
+        "meadow",
+        "field",
+        "vineyard",
+        "orchard",
+        "forest",
+        "estate",
+        "botanical_garden",
+        "municipality",
+        "town",
+        "village",
+        "hamlet",
+        "quarter",
+        "parish",
+        "ski_resort",
+        "locality",
+        "region",
+        "stream",
+        "river",
+        "lake",
+        "pond",
+        "spring",
+        "waterfall",
+        "wetland",
+        "glacier",
+        "irrigation_canal",
+        "canal",
+        "basin",
+        "valley",
+        "slope",
+        "plateau",
+        "plain",
+        "hill",
+        "promontory",
+        "depression",
+        "gorge",
+        "gully",
+        "rock",
+        "scree",
+        "moraine",
+        "landslide",
+        "cave",
+        "rock_shelter",
+        "building",
+        "castle",
+        "tower",
+        "fortification",
+        "chapel",
+        "church",
+        "priory",
+        "hermitage",
+        "crypt",
+        "room",
+        "courtyard",
+        "mountain_hut",
+        "mill",
+        "wash_house",
+        "gate",
+        "arch",
+        "cross",
+        "mine",
+        "street",
+        "square",
+        "road",
+        "route",
+        "path",
+        "mule_track",
+        "bridge",
+        "bend",
+        "timber_chute",
+        "resting_place",
+        "road_station",
+        "name_type"
+      ]
+    },
+    "typeMatchesSubtype": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "mountain"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "peak",
+                  "pass",
+                  "ridge",
+                  "massif",
+                  "mountain_range"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "farmland_and_woods"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "alpine_pasture",
+                  "pasture",
+                  "meadow",
+                  "field",
+                  "vineyard",
+                  "orchard",
+                  "forest",
+                  "estate",
+                  "botanical_garden"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "settlement"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "municipality",
+                  "town",
+                  "village",
+                  "hamlet",
+                  "quarter",
+                  "parish",
+                  "ski_resort"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "locality_or_area"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "locality",
+                  "region"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "water"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "stream",
+                  "river",
+                  "lake",
+                  "pond",
+                  "spring",
+                  "waterfall",
+                  "wetland",
+                  "glacier",
+                  "irrigation_canal",
+                  "canal",
+                  "basin"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "terrain"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "valley",
+                  "slope",
+                  "plateau",
+                  "plain",
+                  "hill",
+                  "promontory",
+                  "depression",
+                  "gorge",
+                  "gully",
+                  "rock",
+                  "scree",
+                  "moraine",
+                  "landslide",
+                  "cave",
+                  "rock_shelter"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "building"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "building",
+                  "castle",
+                  "tower",
+                  "fortification",
+                  "chapel",
+                  "church",
+                  "priory",
+                  "hermitage",
+                  "crypt",
+                  "room",
+                  "courtyard",
+                  "mountain_hut",
+                  "mill",
+                  "wash_house",
+                  "gate",
+                  "arch",
+                  "cross",
+                  "mine"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "route"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "street",
+                  "square",
+                  "road",
+                  "route",
+                  "path",
+                  "mule_track",
+                  "bridge",
+                  "bend",
+                  "timber_chute",
+                  "resting_place",
+                  "road_station"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "name_type"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "name_type"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "language": {
+      "enum": [
+        "Latin",
+        "Vulgar Latin",
+        "Late Latin",
+        "Medieval Latin",
+        "Gallo-Roman",
+        "Romance",
+        "Franco-Provençal",
+        "Savoyard",
+        "Valais patois",
+        "French",
+        "Regional French",
+        "Old French",
+        "Middle French",
+        "Franc-Comtois",
+        "Occitan",
+        "Old Occitan",
+        "Provençal",
+        "Alpine Provençal",
+        "Italian",
+        "Piedmontese",
+        "Spanish",
+        "Germanic",
+        "Frankish",
+        "Burgundian",
+        "Lombardic",
+        "Old High German",
+        "German",
+        "Alemannic German",
+        "Walser German",
+        "Celtic",
+        "Proto-Celtic",
+        "Gaulish",
+        "Gaelic",
+        "pre-Latin",
+        "pre-Celtic",
+        "pre-Indo-European",
+        "Ligurian",
+        "Illyrian",
+        "Indo-European",
+        "Greek",
+        "Hebrew",
+        "Aramaic",
+        "Arabic"
+      ]
+    },
+    "category": {
+      "enum": [
+        "landform",
+        "water",
+        "rock_or_soil",
+        "plant",
+        "animal",
+        "agriculture_or_pasture",
+        "building_or_settlement",
+        "craft_or_activity",
+        "route_or_boundary",
+        "climate_or_exposure",
+        "colour_or_appearance",
+        "relative_position",
+        "time_or_age",
+        "ownership_or_law",
+        "person",
+        "people_or_tribe",
+        "saint_or_religious",
+        "event_or_legend",
+        "older_place_name",
+        "other",
+        "unknown"
+      ]
+    },
+    "coordinates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "description": "WGS84 decimal degrees."
+    },
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+      ],
+      "properties": {
+        "west": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "south": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "east": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "north": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        }
+      },
+      "description": "Limits of the place in WGS84 degrees."
+    },
+    "boxBasis": {
+      "description": "How the box was obtained.",
+      "enum": [
+        "search_area",
+        "outline",
+        "centre_line",
+        "historic_settlement_outline",
+        "buildings",
+        "building_outline",
+        "nominal",
+        null
+      ]
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset"
+      ],
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feature_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feature_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pointSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset"
+      ],
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feature_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feature_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placed_from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/feature"
+          }
+        }
+      },
+      "description": "Where the point comes from."
+    },
+    "subplace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "commune",
+        "coordinates",
+        "point_source"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commune": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "coordinates": {
+          "$ref": "#/$defs/coordinates"
+        },
+        "point_source": {
+          "$ref": "#/$defs/pointSource"
+        },
+        "box": {
+          "$ref": "#/$defs/box"
+        },
+        "box_basis": {
+          "$ref": "#/$defs/boxBasis"
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "confidence",
+        "point_source",
+        "box_basis",
+        "box_source",
+        "precision",
+        "checked",
+        "note"
+      ],
+      "properties": {
+        "status": {
+          "description": "Whether and how the place was located.",
+          "enum": [
+            "located",
+            "approximate",
+            "several_places",
+            "several_candidates",
+            "not_found",
+            "not_a_place",
+            "too_large"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            null
+          ]
+        },
+        "point_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pointSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "box_basis": {
+          "$ref": "#/$defs/boxBasis"
+        },
+        "box_source": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/feature"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "precision": {
+          "enum": [
+            "approximate_area",
+            "mapped_position",
+            "label_position",
+            null
+          ]
+        },
+        "checked": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "radius_m": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Only for approximate places: the place lies within this distance of the point."
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/subplace"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "it",
+        "fr"
+      ],
+      "properties": {
+        "it": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "The same text in Italian and French."
+    },
+    "root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "form",
+        "languages",
+        "meaning"
+      ],
+      "properties": {
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/language"
+          },
+          "uniqueItems": true
+        },
+        "meaning": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "description": "The word the name comes from."
+    },
+    "book": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "book_page",
+        "section",
+        "period",
+        "cited_authority",
+        "evidence"
+      ],
+      "properties": {
+        "book_page": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cited_authority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "evidence": {
+          "enum": [
+            "explicit",
+            "implied",
+            "older_name_only",
+            "category_only"
+          ]
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "toponym_as_given",
+        "type",
+        "subtype",
+        "type_original",
+        "explanation",
+        "details",
+        "origin_languages",
+        "origin_category",
+        "root",
+        "certainty",
+        "certainty_original",
+        "scholars",
+        "source",
+        "original",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[DHG][0-9]{4}$",
+          "description": "D = Italian list, H = Abbé Henry, G = third list."
+        },
+        "toponym_as_given": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "subtype": {
+          "$ref": "#/$defs/subtype"
+        },
+        "type_original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "explanation": {
+          "$ref": "#/$defs/text"
+        },
+        "details": {
+          "$ref": "#/$defs/text"
+        },
+        "origin_languages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/language"
+          },
+          "uniqueItems": true
+        },
+        "origin_category": {
+          "$ref": "#/$defs/category"
+        },
+        "root": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/root"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "certainty": {
+          "description": "How firmly the source words the explanation.",
+          "enum": [
+            "certain",
+            "probable",
+            "uncertain",
+            "weak",
+            null
+          ]
+        },
+        "certainty_original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "scholars": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dataset",
+            "citation",
+            "urls"
+          ],
+          "properties": {
+            "dataset": {
+              "enum": [
+                "italian",
+                "henry",
+                "gemini"
+              ]
+            },
+            "citation": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "urls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^https?://"
+              },
+              "uniqueItems": true
+            },
+            "book": {
+              "$ref": "#/$defs/book"
+            }
+          }
+        },
+        "original": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "language",
+            "area"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "language": {
+              "enum": [
+                "it",
+                "en"
+              ]
+            },
+            "area": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "source_url",
+            "note",
+            "suggested_replacement_url"
+          ],
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "partly_supported",
+                "not_supported",
+                "source_unreachable",
+                "book_owned"
+              ]
+            },
+            "source_url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^https?://"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "suggested_replacement_url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^https?://"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "passage_fr": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "description": "One explanation of the name, from one source.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/typeMatchesSubtype"
+        }
+      ]
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "toponym",
+        "other_names",
+        "type",
+        "subtype",
+        "communes",
+        "area",
+        "coordinates",
+        "box",
+        "location",
+        "agreement",
+        "explanation_groups",
+        "origin_languages",
+        "origin_categories",
+        "claims",
+        "possible_matches"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^vda-[0-9]{5}$"
+        },
+        "toponym": {
+          "type": "string",
+          "minLength": 1
+        },
+        "other_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "subtype": {
+          "$ref": "#/$defs/subtype"
+        },
+        "communes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "area": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "coordinates": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coordinates"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/box"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "agreement": {
+          "description": "Whether the explanations of this place agree.",
+          "enum": [
+            "single_claim",
+            "same",
+            "compatible",
+            "conflicting"
+          ]
+        },
+        "explanation_groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "claim_ids"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "claim_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[DHG][0-9]{4}$"
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              }
+            }
+          }
+        },
+        "origin_languages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/language"
+          },
+          "uniqueItems": true
+        },
+        "origin_categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/category"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          },
+          "minItems": 1
+        },
+        "possible_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "toponym",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^vda-[0-9]{5}$"
+              },
+              "toponym": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/typeMatchesSubtype"
+        },
+        {
+          "if": {
+            "properties": {
+              "location": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "located",
+                      "approximate"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "coordinates": {
+                "$ref": "#/$defs/coordinates"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "coordinates": {
+                "type": "null"
+              },
+              "box": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "location": {
+                "properties": {
+                  "status": {
+                    "const": "approximate"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "required": [
+                  "radius_m"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "location": {
+                "not": {
+                  "required": [
+                    "radius_m"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "location": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "several_places",
+                      "several_candidates"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "required": [
+                  "places"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "location": {
+                "not": {
+                  "required": [
+                    "places"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
