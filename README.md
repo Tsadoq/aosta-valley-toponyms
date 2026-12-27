@@ -210,7 +210,7 @@ After editing `toponyms.json`, run `python scripts/export.py` to refresh the CSV
 
 ## 📖 Citing and reusing
 
-> Tsadoq (2026). *Aosta Valley Place Names and Their Origins* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25691946
+> Villosio, M. (2026). *Aosta Valley Place Names and Their Origins* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25691946
 
 This DOI always leads to the newest version. To cite one exact version, use the DOI shown for it on Zenodo (1.0.0 is [10.5281/zenodo.25691947](https://doi.org/10.5281/zenodo.25691947)). GitHub's **Cite this repository** button works too.
 
