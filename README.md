@@ -6,6 +6,7 @@
 2,365 places in Italy's smallest region, with 2,909 explanations of their names.
 
 [![Data check](https://github.com/Tsadoq/aosta-valley-toponyms/actions/workflows/validate.yml/badge.svg)](https://github.com/Tsadoq/aosta-valley-toponyms/actions/workflows/validate.yml)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25691946-257de0)](https://doi.org/10.5281/zenodo.25691946)
 [![License: ODbL](https://img.shields.io/badge/license-ODbL_1.0-257de0)](LICENSE)
 ![Places](https://img.shields.io/badge/places-2%2C365-257de0)
 ![Explanations](https://img.shields.io/badge/explanations-2%2C909-257de0)
@@ -209,6 +210,8 @@ After editing `toponyms.json`, run `python scripts/export.py` to refresh the CSV
 
 ## 📖 Citing and reusing
 
-Use the **Cite this repository** button on GitHub, or [`CITATION.cff`](CITATION.cff).
+> Tsadoq (2026). *Aosta Valley Place Names and Their Origins* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25691946
+
+This DOI always leads to the newest version. To cite one exact version, use the DOI shown for it on Zenodo (1.0.0 is [10.5281/zenodo.25691947](https://doi.org/10.5281/zenodo.25691947)). GitHub's **Cite this repository** button works too.
 
 The dataset is under the [Open Database License (ODbL) 1.0](LICENSE). You can use, share and change it, also commercially, if you credit it and share changed versions of the data under the same licence. Many positions come from OpenStreetMap and other open maps: see [ATTRIBUTION.md](ATTRIBUTION.md).
