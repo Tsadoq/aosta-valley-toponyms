@@ -1,0 +1,18 @@
+name: Update the site
+
+on:
+  release:
+    # Stable releases only: the site takes its data from the latest one.
+    types: [released]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run live.yml --repo Tsadoq/histoire.vda.it --ref main
+        env:
+          # Fine-grained token, only for the site's repository, with "Actions: Read and write".
+          GH_TOKEN: ${{ secrets.SITE_ACTIONS_TOKEN }}
