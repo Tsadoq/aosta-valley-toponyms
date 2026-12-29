@@ -2,19 +2,19 @@ cff-version: 1.2.0
 message: If you use this dataset, please cite it as below.
 type: dataset
 title: Aosta Valley Place Names and Their Origins
-version: 1.0.0
+version: 1.1.0
 authors:
   - family-names: Villosio
     given-names: Matteo
     alias: Tsadoq
-date-released: "2026-12-27"
+date-released: "2026-12-29"
 doi: 10.5281/zenodo.25691946
 repository-code: https://github.com/Tsadoq/aosta-valley-toponyms
 license: ODbL-1.0
 abstract: >-
   2,365 place names of the Aosta Valley (Italian Alps) with 2,909 explanations
-  of where they come from, in Italian and French, with sources, original words,
-  languages, categories and map positions.
+  of where they come from, in Italian, French and English, with sources,
+  original words, languages, categories and map positions.
 keywords:
   - "toponymy"
   - "place names"

@@ -864,7 +864,8 @@
       "additionalProperties": false,
       "required": [
         "it",
-        "fr"
+        "fr",
+        "en"
       ],
       "properties": {
         "it": {
@@ -874,9 +875,13 @@
         "fr": {
           "type": "string",
           "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
         }
       },
-      "description": "The same text in Italian and French."
+      "description": "The same text in Italian, French and English."
     },
     "root": {
       "type": "object",

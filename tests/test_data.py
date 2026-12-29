@@ -1,7 +1,10 @@
 """The published files must always be valid, and the validator must notice broken data."""
 import copy
+import csv
+import io
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -14,6 +17,10 @@ import export  # noqa: E402
 import validate as v  # noqa: E402
 
 DATA = v.load(v.DATA)
+
+FIRST_RELEASE_COLUMNS = [
+    "id", "toponym", "type", "subtype", "communes", "lat", "lon", "location_status", "radius_m",
+    "origin_categories", "origin_languages", "agreement", "explanation_it", "explanation_fr"]
 
 
 def test_fits_schema():
@@ -31,6 +38,55 @@ def test_lists_match_schema():
 def test_exports_are_up_to_date():
     assert v.DATA.with_suffix(".csv").read_text(encoding="utf-8") == export.to_csv(DATA)
     assert v.DATA.with_suffix(".geojson").read_text(encoding="utf-8") == export.to_geojson(DATA)
+
+
+def test_old_csv_columns_keep_their_place():
+    header = next(csv.reader(io.StringIO(export.to_csv(DATA))))
+    assert header == [*FIRST_RELEASE_COLUMNS, "explanation_en"]
+
+
+def test_every_language_is_exported():
+    p = copy.deepcopy(next(p for p in DATA["places"] if p["coordinates"] and len(p["claims"]) == 2))
+    for c, n in zip(p["claims"], ("one", "two")):
+        c["explanation"] = {k: f"{n} {k}" for k in ("it", "fr", "en")}
+    expected = {f"explanation_{k}": f"one {k} | two {k}" for k in ("it", "fr", "en")}
+    row = next(csv.DictReader(io.StringIO(export.to_csv({"places": [p]}))))
+    properties = json.loads(export.to_geojson({"places": [p]}))["features"][0]["properties"]
+    assert {k: row.get(k) for k in expected} == expected
+    assert {k: properties.get(k) for k in expected} == expected
+
+
+@pytest.mark.skipif(DATA["metadata"]["version"] != "1.1.0", reason="only 1.1.0 is compared with 1.0.0")
+def test_only_english_was_added():
+    """Release 1.1.0 is 1.0.0 with English, and with a new position for vda-02155."""
+    try:
+        raw = subprocess.run(["git", "show", "v1.0.0:data/toponyms.json"], cwd=ROOT, capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip("needs a git clone with the tag v1.0.0")
+    old, new = json.loads(raw)["places"], copy.deepcopy(DATA["places"])
+    for p in new:
+        for c in p["claims"]:
+            del c["explanation"]["en"], c["details"]["en"]
+    for p in old + new:
+        if p["id"] == "vda-02155":
+            del p["coordinates"], p["box"], p["location"]
+    assert [p["id"] for p in new] == [p["id"] for p in old]
+    changed = [n["id"] for o, n in zip(old, new) if n != o]
+    assert changed == [], "corrected data needs a new version number"
+
+
+def test_no_position_comes_from_google_maps():
+    assert [p["id"] for p in DATA["places"] if "google" in json.dumps(p["location"]).lower()] == []
+
+
+@pytest.mark.parametrize("field", ["explanation", "details"])
+def test_text_without_english_is_refused(field):
+    data = copy.deepcopy(DATA)
+    i = max(i for i, p in enumerate(data["places"]) if len(p["claims"]) > 1)
+    data["places"][i]["claims"][1][field].pop("en", None)
+    errors = v.validate(data)
+    assert len(errors) == 1, errors[:3]
+    assert errors[0].startswith(f"$.places[{i}].claims[1].{field}: ") and "'en'" in errors[0]
 
 
 def test_version_is_the_same_everywhere():

@@ -26,7 +26,7 @@ This dataset collects those meanings for the Aosta Valley, in the Italian Alps.
 For each place you get:
 
 - 📍 **where it is**, as a point on the map and a box around it
-- 💬 **what the name means**, in Italian and French
+- 💬 **what the name means**, in Italian, French and English
 - 🌱 **the original word** and its language
 - 📚 **who says so**, with a link to the source where there is one
 
@@ -57,7 +57,7 @@ with open("data/toponyms.json", encoding="utf-8") as f:
 
 for p in places:
     if p["subtype"] == "peak" and "animal" in p["origin_categories"]:
-        print(p["toponym"], "-", p["claims"][0]["explanation"]["it"])
+        print(p["toponym"], "-", p["claims"][0]["explanation"]["en"])
 ```
 
 ## 🗺️ Kinds of place
@@ -183,7 +183,7 @@ Each explanation is one entry in `claims`, with its own source.
 | `box` | West, south, east and north limits, or empty |
 | `location` | How the position was found, how precise it is, and notes |
 | `origin_languages`, `origin_categories` | Summary of all explanations |
-| `claims` | The explanations: text, root word, certainty, source, check |
+| `claims` | The explanations: text in Italian, French and English (`it`, `fr`, `en`), root word, certainty, source, check |
 | `explanation_groups` | Which explanations say the same thing |
 | `possible_matches` | Other entries that may be the same place |
 
